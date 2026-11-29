@@ -24,8 +24,11 @@ import logo from '../assets/brand/logo.png';
       </div>
       <div class="footer-contact">
         <a href="mailto:team@shareorb.app">team@shareorb.app</a>
-        <!-- TODO: publish a Privacy Policy page before adding its link. -->
-        <span class="footer-policy">Privacy Policy</span>
+        <nav class="footer-policy" aria-label="Legal">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms &amp; Conditions</a>
+          <a href="/privacy#account-deletion">Account Deletion</a>
+        </nav>
       </div>
     </div>
   </div>
@@ -34,7 +37,7 @@ import logo from '../assets/brand/logo.png';
 <style>
   .site-footer { padding-block: 28px; border-top: 1px solid var(--color-border-subtle); background: #f7effe; color: var(--color-brand-primary-hover); }
   .footer-row, .footer-brand, .footer-contact { display: flex; align-items: center; gap: 32px; }
-  .footer-row { justify-content: space-between; }
+  .footer-row { justify-content: space-between; flex-wrap: wrap; }
   .footer-logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--color-ink); font-size: 30px; font-weight: 700; letter-spacing: -.035em; text-decoration: none; }
   .footer-tagline, .footer-policy { border-left: 1px solid var(--color-brand-lavender-border); padding-left: 32px; }
   .footer-tagline { font-size: 16px; line-height: 1.5; }

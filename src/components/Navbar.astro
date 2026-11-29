@@ -1,9 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import mascot from '../assets/brand/logo.png';
+
+interface Props { legal?: boolean; }
+const { legal = false } = Astro.props;
 ---
 
-<header class="absolute inset-x-0 top-0 z-30 border-b border-white/15 bg-transparent">
+<header class:list={["inset-x-0 top-0 z-30 border-b border-white/15", legal ? "relative bg-ink" : "absolute bg-transparent"]}>
   <nav
     class="container-shell flex min-h-16 items-center justify-between gap-4 lg:min-h-19"
     aria-label="Main navigation"
@@ -29,14 +32,14 @@ import mascot from '../assets/brand/logo.png';
     <div class="hidden items-center gap-3 lg:flex">
       <a
         class="action-link nav-secondary"
-        href="#how-it-works"
+        href={legal ? "/#how-it-works" : "#how-it-works"}
       >
         How it works
       </a>
 
       <a
         class="action-link nav-primary"
-        href="#join-beta"
+        href={legal ? "/#join-beta" : "#join-beta"}
       >
         Join the Beta
       </a>
@@ -69,14 +72,14 @@ import mascot from '../assets/brand/logo.png';
       >
         <a
           class="action-link nav-secondary w-full"
-          href="#how-it-works"
+          href={legal ? "/#how-it-works" : "#how-it-works"}
         >
           How it works
         </a>
 
         <a
           class="action-link nav-primary w-full"
-          href="#join-beta"
+          href={legal ? "/#join-beta" : "#join-beta"}
         >
           Join the Beta
         </a>

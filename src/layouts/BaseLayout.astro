@@ -9,9 +9,10 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  noReferrer?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, noReferrer = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImageUrl = new URL('/social-preview-v1.png', Astro.site);
 const socialImageAlt = 'ShareOrb smiling planet mascot on a lavender background';
@@ -25,6 +26,7 @@ const socialImageAlt = 'ShareOrb smiling planet mascot on a lavender background'
     <meta name="theme-color" content="#F7F6FB" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {noReferrer && <meta name="referrer" content="no-referrer" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=round-3" />
     <meta property="og:type" content="website" />

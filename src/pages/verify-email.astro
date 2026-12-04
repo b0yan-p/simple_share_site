@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import DeepLinkLayout from '../layouts/DeepLinkLayout.astro';
+import planet from '../assets/illustrations/email-planet.png';
+---
+
+<DeepLinkLayout title="Confirm your email" description="Confirm your ShareOrb email address.">
+  <Image src={planet} alt="" width={210} format="webp" loading="eager" class="deep-link-art" />
+  <div id="ready" hidden>
+    <h1>Confirm your email</h1>
+    <p>Confirm this address to finish setting up your ShareOrb account.</p>
+    <div class="actions"><button id="confirm" class="button" type="button">Confirm my email</button></div>
+  </div>
+  <div id="incomplete" hidden role="status">
+    <h1>Link unavailable</h1>
+    <p>This confirmation link is incomplete. Open it straight from the email.</p>
+  </div>
+  <div id="confirmed" hidden role="status">
+    <h1>Email confirmed</h1>
+    <p>You can now open ShareOrb and log in.</p>
+  </div>
+  <div id="failed" hidden role="alert">
+    <h1>Could not confirm your email</h1>
+    <p id="failure-message" class="error">This link is invalid or has expired.</p>
+    <div class="actions"><button id="retry" class="button" type="button">Try again</button></div>
+  </div>
+</DeepLinkLayout>
+
+<script>
+  const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? 'https://api.shareorb.app').replace(/\/$/, '');
+  const params = new URLSearchParams(location.search);
+  const userId = params.get('userId') ?? '';
+  const token = params.get('token') ?? '';
+  const valid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(userId) &&
+    /^[A-Za-z0-9_-]{1,2048}$/.test(token);
+  if (location.search) history.replaceState(null, '', location.pathname);
+
+  const states = ['ready', 'incomplete', 'confirmed', 'failed'].map((id) => document.getElementById(id)!);
+  const confirmButton = document.querySelector<HTMLButtonElement>('#confirm')!;
+  const retryButton = document.querySelector<HTMLButtonElement>('#retry')!;
+  const failureMessage = document.getElementById('failure-message')!;
+  let busy = false;
+
+  function show(id: string) {
+    for (const state of states) state.hidden = state.id !== id;
+  }
+
+  async function confirmEmail() {
+    if (!valid || busy) return;
+    busy = true;
+    confirmButton.disabled = true;
+    retryButton.disabled = true;
+    confirmButton.textContent = 'Confirming...';
+    show('ready');
+    try {
+      const response = await fetch(`${apiBase}/api/auth/confirm-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, token }),
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+      });
+      if (response.ok) {
+        show('confirmed');
+      } else {
+        const problem = await response.json().catch(() => null);
+        failureMessage.textContent = typeof problem?.detail === 'string'
+          ? problem.detail
+          : 'This link is invalid or has expired.';
+        show('failed');
+      }
+    } catch {
+      failureMessage.textContent = 'Could not reach ShareOrb. Check your connection and try again.';
+      show('failed');
+    } finally {
+      busy = false;
+      confirmButton.disabled = false;
+      retryButton.disabled = false;
+      confirmButton.textContent = 'Confirm my email';
+    }
+  }
+
+  confirmButton.addEventListener('click', () => void confirmEmail());
+  retryButton.addEventListener('click', () => void confirmEmail());
+  show(valid ? 'ready' : 'incomplete');
+</script>

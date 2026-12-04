@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import DeepLinkLayout from '../../layouts/DeepLinkLayout.astro';
+import planet from '../../assets/illustrations/invite-planet.png';
+---
+
+<DeepLinkLayout title="Group invitation" description="Open a ShareOrb group invitation.">
+  <Image src={planet} alt="" width={210} format="webp" loading="eager" class="deep-link-art" />
+  <div id="loading" role="status">
+    <h1>Opening invitation</h1>
+    <p>Checking this group invitation.</p>
+  </div>
+  <div id="invitation" hidden>
+    <h1 id="group-title"></h1>
+    <p id="member-count" class="detail"></p>
+    <p>You have been invited to join this group in ShareOrb.</p>
+    <p>Open the invitation link on a phone with ShareOrb installed to join.</p>
+    <div class="actions">
+      <a class="button" href="/#join-beta">Request Android access</a>
+      <a class="button-secondary" href="/#join-beta">Request iPhone access</a>
+    </div>
+    <p>App access is available through the ShareOrb beta.</p>
+  </div>
+  <div id="unavailable" hidden role="status">
+    <h1>Invite unavailable</h1>
+    <p>This invitation is invalid or has expired. Ask the group owner for a new link.</p>
+  </div>
+  <div id="request-error" hidden role="alert">
+    <h1>Could not load invitation</h1>
+    <p>Check your connection and try again.</p>
+    <div class="actions"><button id="retry" class="button" type="button">Try again</button></div>
+  </div>
+</DeepLinkLayout>
+
+<script>
+  const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? 'https://api.shareorb.app').replace(/\/$/, '');
+  const loading = document.querySelector<HTMLElement>('#loading')!;
+  const invitation = document.querySelector<HTMLElement>('#invitation')!;
+  const unavailable = document.querySelector<HTMLElement>('#unavailable')!;
+  const requestError = document.querySelector<HTMLElement>('#request-error')!;
+  const groupTitle = document.querySelector<HTMLElement>('#group-title')!;
+  const memberCount = document.querySelector<HTMLElement>('#member-count')!;
+  const retry = document.querySelector<HTMLButtonElement>('#retry')!;
+
+  function show(state: HTMLElement) {
+    for (const item of [loading, invitation, unavailable, requestError]) item.hidden = item !== state;
+  }
+
+  async function loadInvitation() {
+    const match = /^\/join\/([A-Za-z0-9_-]{22})\/?$/.exec(location.pathname);
+    if (!match) {
+      show(unavailable);
+      return;
+    }
+
+    show(loading);
+    try {
+      const response = await fetch(`${apiBase}/api/groupinvitation/${match[1]}`, {
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+      });
+      if (response.status === 404 || response.status === 410) {
+        show(unavailable);
+        return;
+      }
+      if (!response.ok) throw new Error('Invitation request failed');
+      const preview: unknown = await response.json();
+      if (!preview || typeof preview !== 'object' ||
+          !('groupName' in preview) || typeof preview.groupName !== 'string' ||
+          !('memberCount' in preview) || typeof preview.memberCount !== 'number') {
+        throw new Error('Invalid invitation response');
+      }
+      groupTitle.textContent = preview.groupName;
+      memberCount.textContent = `${preview.memberCount} ${preview.memberCount === 1 ? 'member' : 'members'}`;
+      show(invitation);
+    } catch {
+      show(requestError);
+    }
+  }
+
+  retry.addEventListener('click', () => void loadInvitation());
+  void loadInvitation();
+</script>

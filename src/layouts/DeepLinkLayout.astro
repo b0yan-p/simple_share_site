@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import logo from '../assets/brand/logo.png';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ShareOrb`} description={description} noindex noReferrer>
+  <div class="deep-link-page">
+    <header class="deep-link-header container-shell">
+      <a href="/" class="deep-link-brand" aria-label="ShareOrb home">
+        <Image src={logo} alt="" width={48} densities={[1, 2]} format="png" loading="eager" />
+        <span>ShareOrb</span>
+      </a>
+    </header>
+    <main id="main-content" class="deep-link-main container-shell">
+      <svg class="orbital-background" viewBox="0 0 540 390" fill="none" aria-hidden="true" focusable="false">
+        <ellipse class="orbit" cx="270" cy="145" rx="290" ry="95" transform="rotate(-25 270 145)" />
+        <ellipse class="orbit orbit-secondary" cx="270" cy="145" rx="245" ry="135" transform="rotate(30 270 145)" />
+        <circle class="planet" cx="65" cy="150" r="17" />
+        <circle class="moon" cx="460" cy="215" r="9" />
+        <circle class="stardust" cx="115" cy="55" r="3" />
+        <circle class="stardust" cx="420" cy="85" r="4" />
+        <circle class="stardust" cx="65" cy="330" r="3" />
+        <path class="sparkle" d="M440 310Q440 325 425 325Q440 325 440 340Q440 325 455 325Q440 325 440 310Z" />
+        <path class="sparkle" d="M90 225Q90 235 80 235Q90 235 90 245Q90 235 100 235Q90 235 90 225Z" />
+      </svg>
+      <section class="deep-link-panel">
+        <slot />
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .deep-link-page { position: relative; min-height: 100svh; overflow: hidden; }
+  .orbital-background { position: absolute; z-index: -1; top: 50%; left: 50%; width: max(80vw, 800px); height: auto; transform: translate(-50%, -35%); pointer-events: none; }
+  .orbital-background .orbit { stroke: var(--color-brand-primary); stroke-width: 1; opacity: .12; }
+  .orbital-background .orbit-secondary { opacity: .07; }
+  .orbital-background .planet { fill: var(--color-brand-primary); opacity: .08; }
+  .orbital-background .moon { fill: var(--color-balance-positive); opacity: .16; }
+  .orbital-background .stardust, .orbital-background .sparkle { fill: var(--color-brand-primary); opacity: .22; }
+  .deep-link-header { position: absolute; z-index: 1; inset: 20px 0 auto; }
+  .deep-link-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--color-ink); font-size: 23px; font-weight: 700; text-decoration: none; letter-spacing: -.035em; }
+  .deep-link-main { position: relative; isolation: isolate; display: grid; min-height: 100svh; place-items: center; padding-block: 96px; }
+  .deep-link-panel { width: min(100%, 480px); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-showcase); background: var(--color-surface); box-shadow: var(--shadow-card); padding: clamp(24px, 5vw, 40px); text-align: center; }
+  .deep-link-art { width: min(210px, 58vw); height: auto; margin: 0 auto 18px; }
+  .deep-link-panel h1 { color: var(--color-ink); font-size: clamp(27px, 5vw, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
+  .deep-link-panel p { margin-top: 12px; color: var(--color-ink-muted); font-size: 16px; line-height: 1.5; }
+  .deep-link-panel .detail { color: var(--color-ink); font-weight: 600; }
+  .deep-link-panel .button, .deep-link-panel .button-secondary { width: 100%; min-height: 52px; display: inline-flex; justify-content: center; align-items: center; border-radius: 9999px; padding: 12px 22px; font: 600 16px/1.25 var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; }
+  .deep-link-panel .button { border: 0; background: var(--color-brand-primary); color: var(--color-surface); }
+  .deep-link-panel .button:hover { background: var(--color-brand-primary-hover); }
+  .deep-link-panel .button-secondary { border: 1.5px solid var(--color-brand-lavender-border); background: var(--color-surface); color: var(--color-brand-primary); }
+  .deep-link-panel .button-secondary:hover { background: var(--color-brand-lavender); }
+  .deep-link-panel .button:active, .deep-link-panel .button-secondary:active { transform: translateY(1px); }
+  .deep-link-panel .button:disabled { opacity: .65; cursor: wait; }
+  .deep-link-panel .actions { display: grid; gap: 12px; margin-top: 26px; }
+  .deep-link-panel .error { color: var(--color-balance-negative); }
+  .deep-link-panel [hidden] { display: none !important; }
+  @media (max-width: 639px) {
+    .deep-link-header { inset-block-start: 12px; }
+    .deep-link-main { padding-block: 88px 40px; }
+  }
+</style>

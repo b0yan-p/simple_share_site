@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["D9NSPUXMHF.app.shareorb"],
+        "components": [
+          { "/": "/join/*" },
+          { "/": "/verify-email" },
+          { "/": "/reset-password" }
+        ]
+      }
+    ]
+  }
+}

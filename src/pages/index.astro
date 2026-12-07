@@ -9,9 +9,48 @@ import Features from '../components/Features.astro';
 import UseCases from '../components/UseCases.astro';
 import JoinBeta from '../components/JoinBeta.astro';
 import Footer from '../components/Footer.astro';
+
+const title = 'ShareOrb: Shared Expense & Bill Splitting App';
+const description = 'Split bills, track group expenses and simplify debts with ShareOrb. Share costs with friends, roommates and couples, even offline and in multiple currencies.';
+const homeUrl = new URL('/', Astro.site).href;
+const websiteId = `${homeUrl}#website`;
+const appId = `${homeUrl}#app`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: 'ShareOrb',
+      url: homeUrl,
+      inLanguage: 'en',
+      description,
+      about: { '@id': appId },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': appId,
+      name: 'ShareOrb',
+      url: homeUrl,
+      description,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android, iOS',
+      logo: new URL('/favicon.png', Astro.site).href,
+      mainEntityOfPage: homeUrl,
+      featureList: [
+        'Shared expense tracking',
+        'Flexible expense splitting',
+        'Offline support',
+        'Multi-currency expenses',
+        'Debt simplification',
+      ],
+    },
+  ],
+};
 ---
 
-<BaseLayout title="ShareOrb — Split expenses. Not friendships." description="ShareOrb helps groups track shared expenses, split costs fairly, and see who owes whom. Beta signups are coming soon.">
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <Navbar />
   <main id="main-content">
     <div class="hero-how-it-works">

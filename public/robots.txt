@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shareorb.app/sitemap.xml

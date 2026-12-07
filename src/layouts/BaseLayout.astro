@@ -45,6 +45,7 @@ const socialImageAlt = 'ShareOrb smiling planet mascot on a lavender background'
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body class="bg-canvas text-ink antialiased">
     <a class="skip-link" href="#main-content">Skip to content</a>

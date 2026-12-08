@@ -1,0 +1,37 @@
+<section class="cookie-consent" data-cookie-consent hidden aria-labelledby="cookie-title" aria-describedby="cookie-description">
+  <button type="button" class="cookie-close" data-cookie-close aria-label="Close cookie preferences">×</button>
+  <div class="cookie-copy">
+    <h2 id="cookie-title">Your privacy matters</h2>
+    <p id="cookie-description">We use optional analytics cookies to understand how our website is used and improve ShareOrb. You can accept or decline them at any time.</p>
+    <a href="/privacy/">Privacy Policy</a>
+    <p data-cookie-status role="status"></p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="action-link action-link--secondary" data-consent="declined">Decline</button>
+    <button type="button" class="action-link cookie-accept" data-consent="accepted">Accept analytics</button>
+  </div>
+</section>
+<script>
+  import { initializeAnalytics } from '../scripts/analytics';
+  initializeAnalytics(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '', import.meta.env.PROD);
+</script>
+<style>
+  .cookie-consent[hidden] { display: none; }
+  .cookie-consent { position: fixed; z-index: 60; inset: auto 0 0; display: flex; align-items: center; gap: 24px; padding: 48px max(var(--layout-gutter), env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(var(--layout-gutter), env(safe-area-inset-left)); background: var(--color-surface); border-top: 1px solid var(--color-border-subtle); box-shadow: var(--shadow-raised); max-height: 80svh; overflow-y: auto; }
+  .cookie-close { position: absolute; top: 8px; right: max(8px, env(safe-area-inset-right)); width: 44px; height: 44px; color: var(--color-ink-muted); font-size: 28px; border-radius: 50%; }
+  .cookie-close:hover { background: var(--color-brand-lavender); }
+  .cookie-copy { flex: 1; }
+  h2 { padding-right: 44px; font-size: 20px; font-weight: 600; }
+  p { color: var(--color-ink-muted); font-size: 16px; line-height: 1.5; margin-top: 8px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-brand-primary); text-decoration: underline; text-underline-offset: 4px; }
+  [data-cookie-status]:empty { display: none; }
+  .cookie-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cookie-accept { border: 1.5px solid var(--color-brand-primary); background: var(--color-brand-primary); color: var(--color-surface); }
+  .cookie-accept:hover { border-color: var(--color-brand-primary-hover); background: var(--color-brand-primary-hover); }
+  button { cursor: pointer; white-space: nowrap; flex: 1; }
+  @media (min-width: 1280px) {
+    .cookie-consent { inset: auto 0 24px; width: 1120px; margin-inline: auto; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); }
+  }
+  @media (max-width: 1023px) { .cookie-consent { align-items: stretch; flex-direction: column; gap: 12px; } }
+  @media (max-width: 399px) { .cookie-actions { grid-template-columns: 1fr; } }
+</style>

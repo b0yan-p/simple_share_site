@@ -27,6 +27,7 @@ import logo from '../assets/brand/logo.png';
         <nav class="footer-policy" aria-label="Legal">
           <a href="/privacy">Privacy Policy</a>
           <a href="/terms">Terms &amp; Conditions</a>
+          <a href="#cookie-title" data-cookie-preferences hidden>Cookie preferences</a>
           <a href="/privacy#account-deletion">Account Deletion</a>
         </nav>
       </div>
@@ -35,6 +36,7 @@ import logo from '../assets/brand/logo.png';
 </footer>
 
 <style>
+  [hidden] { display: none !important; }
   .site-footer { padding-block: 28px; border-top: 1px solid var(--color-border-subtle); background: #f7effe; color: var(--color-brand-primary-hover); }
   .footer-row, .footer-brand, .footer-contact { display: flex; align-items: center; gap: 32px; }
   .footer-row { justify-content: space-between; flex-wrap: wrap; }

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** 28 November 2026
+**Effective date:** 8 December 2026
 
 ## 1. About this policy
 
@@ -35,6 +35,7 @@ We use personal information for the purposes below. Where applicable data protec
 | Maintain security, diagnose problems, prevent abuse and administer the service | Our legitimate interests in operating a secure and reliable service |
 | Diagnose crashes and improve app stability using Firebase Crashlytics | Our legitimate interests in maintaining a reliable service, subject to any consent or other requirement applicable to the released configuration and your location |
 | Record shared expenses involving non-registered participants and preserve necessary shared records | Legitimate interests in enabling participants to maintain accurate and useful shared expense records, subject to their rights and interests |
+| Understand website usage and improve ShareOrb through optional Google Analytics 4 | Your consent through Cookie preferences |
 | Provide requested beta access and launch-related communications | Your consent when you submit the beta signup form |
 | Handle support requests and exercise or defend legal claims | Performance of our contract, legitimate interests or legal obligations, depending on the request |
 | Respond to lawful requests and meet applicable legal duties | Compliance with legal obligations |
@@ -56,6 +57,7 @@ We use external services to operate ShareOrb, including:
 - Hosting, network delivery, security and backup providers, including netcup and Cloudflare, where used to operate the service.
 - Resend, to deliver account verification, password recovery and other relevant email communications.
 - Google, for Google Sign-In, and Apple, for Sign in with Apple. Their privacy policies explain how they process information in connection with their services: [Google](https://policies.google.com/privacy) and [Apple](https://www.apple.com/legal/privacy/).
+- Google, as the provider of Google Analytics 4 for optional website analytics described in section 11. See [Google’s Privacy Policy](https://policies.google.com/privacy).
 - Google Firebase Crashlytics, for crash reporting and diagnostics. See [Firebase Privacy and Security](https://firebase.google.com/support/privacy/) for information about its processing.
 - A currency exchange-rate provider, to retrieve exchange rates. Requests are made using currency and date information rather than users' names, email addresses or expense amounts.
 
@@ -65,7 +67,7 @@ ShareOrb does not use personal information for targeted advertising or sell pers
 
 ## 6. International processing
 
-Our primary application servers are hosted by netcup in Germany. Cloudflare provides network and backup services, Resend delivers service emails, Apple and Google provide sign-in services, and Google Firebase provides Crashlytics diagnostics. These providers may process information in other countries, including outside the European Economic Area. Where applicable law restricts an international transfer, an appropriate legal transfer mechanism is required. Contact [support@shareorb.app](mailto:support@shareorb.app) for information about transfers relevant to your personal information and any applicable safeguards.
+Our primary application servers are hosted by netcup in Germany. Cloudflare provides network and backup services, Resend delivers service emails, Apple and Google provide sign-in services, and Google Firebase provides Crashlytics diagnostics. Google also processes optional website analytics when you consent, potentially in countries outside your own, including the United States. These providers may process information in other countries, including outside the European Economic Area. Where applicable law restricts an international transfer, an appropriate legal transfer mechanism is required. Contact [support@shareorb.app](mailto:support@shareorb.app) for information about transfers relevant to your personal information and any applicable safeguards.
 
 ## 7. Security and local data
 
@@ -78,6 +80,7 @@ ShareOrb may keep information on your device to enable offline use. Protect acce
 We keep account information while your account remains active and retain other personal information only for as long as necessary for the purposes described in this policy, including applicable legal obligations, security needs and legitimate claims.
 
 - Beta signup information is retained during the beta programme and launch-related communications, and for no longer than 90 days after those activities end, unless you withdraw earlier or another justified lawful basis applies.
+- For website Google Analytics 4, event data retention and user data retention are each set to 14 months. Resetting retention on new user activity is disabled, so new activity does not restart the user data retention period. These settings apply to detailed user and event data, not necessarily to aggregated reports, which may remain available beyond those periods. Your cookie preference is stored in your browser until you change it, clear local storage, or we request consent under a new version. Withdrawing consent stops future collection but does not automatically delete analytics already collected.
 - Support correspondence is retained as needed to resolve requests and meet relevant legal or operational obligations.
 - According to [Firebase Privacy and Security](https://firebase.google.com/support/privacy/), Firebase Crashlytics retains crash stack traces and associated identifiers for 90 days before starting to remove them from live and backup systems.
 
@@ -116,6 +119,16 @@ ShareOrb is intended for people aged 16 or older, or the higher minimum age requ
 If you join our beta list, we use your email address to provide beta access and launch-related information. We do not use this signup as blanket permission for unrelated marketing. You can withdraw from the list by emailing [support@shareorb.app](mailto:support@shareorb.app). Future bulk messages will include an unsubscribe link.
 
 When you visit our website, technical request information may be processed by our hosting and network providers to deliver and secure it. When you submit the beta form, the email address you provide is sent to ShareOrb for the purposes described above. We do not use the beta signup to enable advertising or website analytics.
+
+### Optional website analytics and cookies
+
+This Google Analytics 4 integration applies only to the ShareOrb website; it does not implement analytics in the ShareOrb mobile applications. With your permission, we use Google Analytics 4 to understand visits to our home, Privacy Policy and Terms pages and interactions with beta and available app-store links, so we can improve ShareOrb. Google may process cookie-generated browser identifiers and technical information about your browser, device and visits. These identifiers are not anonymous. We do not send your email address, form entries, ShareOrb user or group identifiers, invitation links, authentication tokens or recovery tokens to Google Analytics.
+
+Analytics is off until you choose **Accept analytics**. Choosing **Decline** does not restrict website functionality. We store your explicit choice and its timestamp in local storage. If that storage is unavailable, analytics stays off. Optional first-party Google Analytics cookies, including `_ga` and cookies beginning `_ga_`, are used only after consent. Beta signup consent is separate from analytics consent.
+
+You can reopen **Cookie preferences** in the website footer and change your decision at any time. Declining after acceptance disables further analytics collection, removes accessible Google Analytics cookies and may reload the page to stop the analytics runtime. You can also clear stored data through your browser settings.
+
+We limit analytics to approved public pages, include only validated campaign attribution parameters in reported page addresses, omit all other query parameters and fragments, and exclude sensitive pages and unsafe referring addresses. Analytics is not used on invitation, email verification or password recovery pages. Advertising storage is disabled by the website integration. Google Signals, ads personalization, and granular location and device data collection are disabled for website Google Analytics 4. We do not use analytics for targeted advertising.
 
 ## 12. Changes and contact
 

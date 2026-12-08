@@ -1,5 +1,7 @@
-/** Only a confirmed API response may produce either result. */
-export type BetaSignupResult = 'success' | 'already-registered';
+import { signupConversion } from './analytics';
+
+/** success means confirmed new registration; received is the generic API receipt. */
+export type BetaSignupResult = 'success' | 'already-registered' | 'received';
 export type BetaSignupAdapter = (fields: { Email: string; Name: string }) => Promise<BetaSignupResult>;
 type BetaSignupState = 'invalid' | 'unavailable' | 'idle' | 'loading' | 'error' | BetaSignupResult;
 
@@ -8,13 +10,18 @@ const messages: Record<BetaSignupState, string> = {
   invalid: 'Please enter a valid email address.',
   unavailable: 'Beta registration is temporarily unavailable. Please try again later.',
   loading: 'Joining...',
+  received: "You're on the list! We'll let you know when beta access is ready.",
   success: "You're on the list! We'll let you know when beta access is ready.",
   'already-registered': "You're already on the list!",
   error: 'Something went wrong. Please try again.',
 };
 
 // The API adapter confirms results; the server handles honeypot checks and duplicates.
+const initializedForms = new WeakSet<HTMLFormElement>();
+
 export function initializeBetaSignup(form: HTMLFormElement, submit?: BetaSignupAdapter): void {
+  if (initializedForms.has(form)) return;
+  initializedForms.add(form);
   const email = form.querySelector<HTMLInputElement>('[type="email"]')!;
   form.noValidate = true;
   const status = form.querySelector<HTMLElement>('[role="status"]')!;
@@ -41,12 +48,14 @@ export function initializeBetaSignup(form: HTMLFormElement, submit?: BetaSignupA
     const Name = String(data.get('Name') ?? '');
     if (!submit) { setState('unavailable'); return; }
     const Email = String(data.get('Email') ?? '').trim();
+    const confirmConversion = signupConversion();
     busy = true;
     setState('loading');
     try {
       const result = await submit({ Email, Name });
-      if (result !== 'success' && result !== 'already-registered') throw new Error('Unconfirmed signup');
-      setState(result);
+      if (result !== 'success' && result !== 'already-registered' && result !== 'received') throw new Error('Unconfirmed signup');
+      if (result === 'success') confirmConversion();
+      setState(result === 'received' ? 'success' : result);
       form.reset();
       // Bring the confirmed result into view and announce it to keyboard users.
       status.focus();

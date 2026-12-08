@@ -26,7 +26,7 @@ after(() => new Promise(resolve => { server.close(resolve); server.closeAllConne
 test('POSTs the email and unmodified honeypot using the API contract', async () => {
   const submit = createBetaSignupAdapter(`${baseUrl}/`);
   for (const Name of ['', '  ', 'bot']) {
-    assert.equal(await submit({ Email: 'person@example.com', Name }), 'success');
+    assert.equal(await submit({ Email: 'person@example.com', Name }), 'received');
     assert.deepEqual(received, {
       method: 'POST', url: '/api/beta-signups', type: 'application/json',
       body: { email: 'person@example.com', name: Name },
@@ -37,8 +37,8 @@ test('POSTs the email and unmodified honeypot using the API contract', async () 
 test('does not infer duplicate status from a repeated accepted signup', async () => {
   const submit = createBetaSignupAdapter(baseUrl);
   const fields = { Email: 'person@example.com', Name: '' };
-  assert.equal(await submit(fields), 'success');
-  assert.equal(await submit(fields), 'success');
+  assert.equal(await submit(fields), 'received');
+  assert.equal(await submit(fields), 'received');
 });
 
 test('rejects server and validation failures', async () => {

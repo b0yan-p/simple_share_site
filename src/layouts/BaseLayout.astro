@@ -4,6 +4,8 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/600.css';
 import '@fontsource/roboto/700.css';
 import '../styles/global.css';
+import CookieConsent from '../components/CookieConsent.astro';
+import { allowedPath } from '../scripts/analytics';
 
 interface Props {
   title: string;
@@ -50,5 +52,6 @@ const socialImageAlt = 'ShareOrb smiling planet mascot on a lavender background'
   <body class="bg-canvas text-ink antialiased">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
+    {allowedPath(Astro.url.pathname) && <CookieConsent />}
   </body>
 </html>

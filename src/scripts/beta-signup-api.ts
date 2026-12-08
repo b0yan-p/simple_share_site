@@ -28,7 +28,8 @@ export function createBetaSignupAdapter(baseUrl: string): BetaSignupAdapter {
         throw new Error('Unconfirmed beta signup response');
       }
 
-      return 'success';
+      // The generic receipt also covers duplicates and honeypots, so it is not a conversion.
+      return 'received';
     } finally {
       clearTimeout(timeout);
     }
